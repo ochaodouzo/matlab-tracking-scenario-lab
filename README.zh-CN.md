@@ -1,6 +1,6 @@
 # MATLAB Tracking Scenario Lab
 
-P1 v0.1.0 用于生成二维点目标跟踪实验的真值与量测。每帧输出目标状态、已打乱列顺序的量测矩阵，以及与量测逐列对应的来源标签。运行环境为基础 MATLAB R2023b。
+本程序用于生成二维点目标跟踪实验的真值与量测。每帧输出目标状态、已打乱列顺序的量测矩阵，以及与量测逐列对应的来源标签。运行环境为基础 MATLAB R2023b。
 
 [English](README.md) · [本地验收记录](docs/acceptance.md) · [统计一致性报告](docs/statistical-consistency.md)
 
