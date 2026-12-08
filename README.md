@@ -1,6 +1,8 @@
 # MATLAB Tracking Scenario Lab
 
-Generate repeatable ground truth and measurement sets for 2-D point-target tracking. Each scan includes the true states, a shuffled measurement matrix, and a separate source-ID row for evaluation. Runs on base MATLAB R2023b.
+MATLAB Tracking Scenario Lab is a **scenario generator for multi-target tracking research**. It produces reproducible 2-D point-target trajectories and sensor measurements in base MATLAB R2023b. You can vary target motion and lifetimes, detection probability, measurement noise covariance, and the rate of Poisson clutter.
+
+For example, generate a two-target crossing once and give two trackers the same sequence of shuffled measurement sets. Compare their position estimates against the ground-truth trajectories through the crossing, and check their data association decisions against the source ID recorded separately for each measurement.
 
 [简体中文](README.zh-CN.md) · [Data schema](docs/TrackingSequence-v1.md) · [Model specification](docs/spec.md) · [Local acceptance results](docs/acceptance.md)
 
