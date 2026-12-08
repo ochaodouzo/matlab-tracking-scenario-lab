@@ -6,7 +6,13 @@
 
 [English](README.md) · [本地验收记录](docs/acceptance.md) · [统计一致性报告](docs/statistical-consistency.md)
 
-![双目标交汇场景中的真值、检测与杂波](assets/crossing.png)
+在**双目标交汇**场景（种子 42）中，两个目标在第 41 帧到达同一位置。
+
+![双目标交汇场景中的真值、检测与杂波](assets/crossing.gif)
+
+在**单目标机动**场景（种子 17）中，第一段加速度指令在第 17 帧与第 18 帧之间生效，轨迹随之逐渐弯曲。
+
+![单目标机动时逐渐弯曲的真值轨迹，以及周围的检测与杂波](assets/maneuver.gif)
 
 ## 一键运行
 

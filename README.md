@@ -6,7 +6,13 @@ For example, generate a two-target crossing once and give two trackers the same 
 
 [简体中文](README.zh-CN.md) · [Data schema](docs/TrackingSequence-v1.md) · [Model specification](docs/spec.md) · [Local acceptance results](docs/acceptance.md)
 
+**Two-target crossing (seed 42).** The targets meet at scan 41.
+
 ![Two crossing trajectories with noisy detections and uniform clutter](assets/crossing.gif)
+
+**Single-target maneuver (seed 17).** The first acceleration command takes effect between scans 17 and 18, and the trajectory bends.
+
+![A single target follows a curved trajectory amid noisy detections and clutter](assets/maneuver.gif)
 
 ## Quick start
 

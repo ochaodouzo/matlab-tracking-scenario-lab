@@ -1,18 +1,29 @@
-function make_readme_preview(filename)
-%MAKE_README_PREVIEW Export sixteen snapshots of the bundled crossing demo.
-%   make_readme_preview(FILE) writes a GIF. With no input the path is
-%   outputs/crossing.gif. Graphics and filesystem errors propagate.
+function make_readme_preview(filename, preset)
+%MAKE_README_PREVIEW Export a crossing or maneuver demo as an animated GIF.
+%   make_readme_preview(FILE) writes the crossing demo to FILE.
+%   make_readme_preview(FILE, "maneuver") uses the maneuver example.
+%   With no filename or an empty string, the GIF is saved under outputs/
+%   using the preset name. Graphics and filesystem errors propagate.
+
+arguments
+    filename (1,1) string = ""
+    preset (1,1) string {mustBeMember(preset, ["crossing", "maneuver"])} = "crossing"
+end
 
 root = fileparts(fileparts(mfilename('fullpath')));
-if nargin == 0
-    filename = fullfile(root,'outputs','crossing.gif');
+if filename == ""
+    filename = fullfile(root, 'outputs', preset + ".gif");
 end
 oldPath = path;
 restorePath = onCleanup(@() path(oldPath));
 addpath(fullfile(root,'src'));
-s = ttscenario.generate(trackingScenarioConfig("crossing"), 42);
+if preset == "maneuver"
+    s = example_maneuver();
+else
+    s = example_crossing();
+end
 folder = fileparts(filename);
-if ~isempty(folder) && ~isfolder(folder)
+if strlength(folder) > 0 && ~isfolder(folder)
     mkdir(folder);
 end
 fig = figure('Visible','off','Color','white','Position',[50 50 700 480]);
